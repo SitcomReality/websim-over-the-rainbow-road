@@ -22,19 +22,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         registerEventListeners(stateManager, sceneManager);
         
         // Hide loading screen and show main container
-        setTimeout(() => {
-            document.getElementById('loading-screen').style.opacity = 0;
-            setTimeout(() => {
-                document.getElementById('loading-screen').classList.add('hidden');
-                document.getElementById('main-container').classList.remove('hidden');
-                document.getElementById('main-container').style.opacity = 1;
-            }, 1000);
-        }, 1500);
+        const loadingScreen = document.getElementById('loading-screen');
+        const mainContainer = document.getElementById('main-container');
         
-        // Start with the introduction scene
-        sceneManager.loadScene('introduction');
+        setTimeout(() => {
+            loadingScreen.style.opacity = 0;
+            // Wait for the fade-out transition to complete before setting display: none
+            loadingScreen.addEventListener('transitionend', () => {
+                loadingScreen.style.display = 'none'; // Properly hide the element
+                mainContainer.classList.remove('hidden');
+                mainContainer.style.opacity = 1;
+            }, { once: true }); // Ensure the listener runs only once
+            
+            // Start with the introduction scene
+            sceneManager.loadScene('introduction');
+            
+        }, 1500); // Initial delay to show loading
+        
     } catch (error) {
         console.error('Failed to initialize application:', error);
+        // Optionally display an error message to the user on the loading screen
+        const loadingMessage = document.querySelector('#loading-screen .loading-message');
+        if (loadingMessage) {
+            loadingMessage.textContent = 'Error loading the experience. Please try refreshing.';
+        }
     }
 });
-
