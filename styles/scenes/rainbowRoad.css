@@ -9,7 +9,7 @@
     width: 100%;
     padding: 20px;
     gap: 20px;
-    overflow: hidden; 
+    overflow: auto; 
     background: linear-gradient(to bottom, #1a2a40, #101828); 
 }
 
@@ -22,16 +22,16 @@
     padding: 15px;
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.05);
-    min-height: 300px; 
+    min-height: 350px; 
 }
 
 #rainbow-road-container {
     flex-grow: 1;
-    min-height: 200px; 
+    min-height: 250px; 
 }
 
 #journey-map-container {
-    height: 180px; 
+    height: 250px; 
     flex-shrink: 0; 
 }
 
@@ -44,6 +44,7 @@
     padding: 15px;
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.05);
+    overflow-y: auto; 
 }
 
 #mood-mandala-container,
@@ -53,6 +54,7 @@
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    min-height: 150px; 
 }
 
 .interaction-area {
@@ -65,6 +67,7 @@
     flex-direction: column;
     justify-content: center; 
     align-items: center; 
+    overflow-y: auto; 
 }
 
 #breathing-bridge-container {
@@ -92,19 +95,32 @@
         grid-template-columns: 1fr;
         padding: 10px;
         gap: 10px;
-        overflow-y: auto; 
+    }
+
+    .journey-visuals {
+        min-height: 300px; 
     }
 
     #rainbow-road-container {
-        min-height: 150px; 
+        min-height: 200px; 
     }
 
     #journey-map-container {
-        height: 150px; 
+        height: 200px; 
     }
 
     .emotional-display {
         flex-direction: row; 
         flex-wrap: wrap; 
+        justify-content: space-around; 
+        overflow-y: initial; 
+    }
+    #mood-mandala-container,
+    #somatic-map-container {
+        flex-basis: 45%; 
+        min-height: 180px;
+    }
+    .interaction-area {
+        overflow-y: initial; 
     }
 }
