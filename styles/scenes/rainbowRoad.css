@@ -5,11 +5,10 @@
         "emotional interaction";
     grid-template-rows: auto 1fr; 
     grid-template-columns: 1fr 1fr;
-    height: 100%;
+    min-height: 100%; 
     width: 100%;
     padding: 20px;
     gap: 20px;
-    overflow: auto; 
     background: linear-gradient(to bottom, #1a2a40, #101828); 
 }
 
@@ -45,6 +44,7 @@
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.05);
     overflow-y: auto; 
+    min-height: 300px; 
 }
 
 #mood-mandala-container,
@@ -68,6 +68,7 @@
     justify-content: center; 
     align-items: center; 
     overflow-y: auto; 
+    min-height: 300px; 
 }
 
 #breathing-bridge-container {
@@ -95,6 +96,7 @@
         grid-template-columns: 1fr;
         padding: 10px;
         gap: 10px;
+        min-height: auto; 
     }
 
     .journey-visuals {
@@ -106,7 +108,8 @@
     }
 
     #journey-map-container {
-        height: 200px; 
+        height: 250px; 
+        min-height: 250px; 
     }
 
     .emotional-display {
@@ -114,6 +117,7 @@
         flex-wrap: wrap; 
         justify-content: space-around; 
         overflow-y: initial; 
+        min-height: auto; 
     }
     #mood-mandala-container,
     #somatic-map-container {
@@ -122,5 +126,19 @@
     }
     .interaction-area {
         overflow-y: initial; 
+        min-height: auto; 
+    }
+}
+
+@media (max-width: 480px) {
+     #journey-map-container {
+        height: 200px; 
+        min-height: 200px;
+    }
+
+     #mood-mandala-container,
+    #somatic-map-container {
+        flex-basis: 100%; 
+        min-height: 150px;
     }
 }
