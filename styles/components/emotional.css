@@ -1,0 +1,70 @@
+/* General styles for emotional components */
+.mood-mandala, .emotional-constellation, .spectrum-of-serenity, .somatic-map, .color-bloom {
+    width: 100%;
+    height: 100%;
+    max-width: 250px; /* Limit max size */
+    max-height: 250px;
+    margin: auto; /* Center within container */
+}
+
+/* Mood Mandala */
+.mood-mandala svg {
+    animation: slowRotate 60s linear infinite;
+}
+
+/* Emotional Constellation */
+.constellation-star {
+    transition: r 0.5s ease;
+}
+
+.constellation-star.pulse {
+    animation: pulseStar 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseStar {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+@keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Spectrum of Serenity */
+.spectrum-of-serenity {
+    max-width: 300px;
+    max-height: 60px;
+}
+.spectrum-of-serenity .indicator {
+    transition: cx 1s ease-in-out;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+
+/* Somatic Map */
+.somatic-map .body-part {
+    transition: fill 0.5s ease;
+}
+
+.somatic-map .tension-pulse {
+    animation: tensionPulse 1s infinite ease-in-out;
+}
+
+@keyframes tensionPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Color Bloom */
+.color-bloom .flower .petal {
+    transition: cx 0.5s ease, cy 0.5s ease, r 0.5s ease;
+}
+
+.color-bloom .flower .bloom-animation {
+    animation: bloomPetal 1s ease-out forwards;
+}
+
+@keyframes bloomPetal {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}

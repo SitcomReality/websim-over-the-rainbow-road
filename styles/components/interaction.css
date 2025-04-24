@@ -1,0 +1,342 @@
+/* General Interaction Component Styles */
+.breathing-bridge, .natures-embrace, .sky-lantern, .heartbeat-resonance,
+.letting-go-river, .memory-weaving, .humming-harmonies, .soundscape-shaping {
+    padding: 15px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #eee;
+    font-family: sans-serif;
+    margin-bottom: 15px;
+}
+
+/* Breathing Bridge */
+.breathing-bridge {
+    text-align: center;
+}
+.breathing-instruction {
+    margin-bottom: 10px;
+    font-style: italic;
+}
+.breathing-progress {
+    height: 10px;
+    background-color: #4a90e2;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+.breathing-bridge.active .breathing-progress { transition: none; }
+.breathing-bridge.completed .breathing-instruction { color: #7fdd7f; }
+
+/* Natures Embrace */
+.embrace-interaction-area {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+.natural-element {
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.natural-element:hover { background-color: rgba(255, 255, 255, 0.1); }
+.element-visual {
+    width: 40px; height: 40px;
+    background-color: #888;
+    border-radius: 50%;
+    margin: 0 auto 5px;
+    /* Add specific icons/visuals later */
+}
+.natural-element.tree .element-visual { background-color: #8B4513; }
+.natural-element.rock .element-visual { background-color: #778899; }
+.natural-element.water .element-visual { background-color: #4682B4; }
+.natural-element.leaves .element-visual { background-color: #228B22; }
+.natural-element.sand .element-visual { background-color: #F4A460; }
+.embrace-feedback {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+}
+.embrace-feedback .progress-bar {
+    height: 5px;
+    background-color: #ddd;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+.embrace-feedback .progress {
+    height: 100%;
+    background-color: #66cc66;
+    width: 0%;
+}
+
+/* Sky Lantern */
+.sky-lantern .canvas-container {
+    margin-bottom: 10px;
+    border: 1px solid #555;
+    background-color: #f5d76e; /* Default canvas color */
+}
+.sky-lantern canvas { display: block; }
+.sky-lantern .message-input {
+    width: 100%;
+    height: 60px;
+    padding: 8px;
+    margin-bottom: 10px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #eee;
+    border-radius: 4px;
+}
+.sky-lantern .color-selector {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.sky-lantern .color-option {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+.sky-lantern .release-button {
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.launched-lanterns {
+    position: relative;
+    height: 100px; /* Area for lanterns to float */
+    overflow: hidden;
+    margin-top: 15px;
+    border-top: 1px solid #555;
+}
+.lantern {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 70px;
+    background-color: #f5d76e; /* Default lantern color */
+    border-radius: 50% 50% 10px 10px / 70% 70% 30% 30%;
+    opacity: 0.8;
+    transition: transform 5s ease-in, opacity 5s ease-in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+.lantern img { width: 80%; height: 60%; object-fit: cover; margin-top: 5px; border-radius: 3px;}
+.lantern .lantern-message { font-size: 6px; color: #333; margin-top: 2px; text-align: center; }
+.lantern.rising {
+    transform: translate(-50%, -150px) scale(0.8);
+    opacity: 0;
+}
+
+/* Heartbeat Resonance */
+.heartbeat-resonance { text-align: center; }
+.heartbeat-visual { height: 100px; margin-bottom: 10px; }
+.heart-icon {
+    width: 40px; height: 40px;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.heart-icon svg { width: 100%; height: 100%; }
+.heart-icon.pulsing svg { animation: pulseHeart 1s infinite ease-in-out; }
+@keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+.bpm-display { font-size: 1.2em; margin-bottom: 5px; }
+.bpm-display span { font-weight: bold; }
+.heartbeat-resonance .breathing-instruction { font-style: italic; }
+.breath-circle {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background-color: #87CEEB;
+    margin: 5px auto;
+    transform-origin: center;
+}
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Letting-Go River */
+.letting-go-river .river-container {
+    height: 300px;
+    margin-bottom: 15px;
+    overflow: hidden; /* Hide items going off-screen */
+}
+.letting-go-river .river-container svg { background-color: #1c2a3a; border-radius: 5px; }
+.item-creator .item-input {
+    width: calc(100% - 140px);
+    padding: 8px;
+    margin-right: 5px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #eee;
+    border-radius: 4px;
+}
+.item-creator .item-submit {
+    padding: 8px 15px;
+    background-color: #6699cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.item-suggestions { margin-top: 10px; font-size: 0.9em; color: #ccc; }
+.suggestion-chip {
+    display: inline-block;
+    background-color: #555;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-right: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.suggestion-chip:hover { background-color: #777; }
+.river-item { transition: opacity 0.5s ease; }
+
+/* Memory Weaving */
+.memory-weaving .weaving-interface {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.memory-weaving .canvas-container { border: 1px solid #8a7e6e; }
+.memory-weaving .thread-selection { display: flex; flex-direction: column; gap: 8px; }
+.thread-option {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.thread-color { width: 20px; height: 20px; border-radius: 50%; margin-right: 8px; }
+.thread-name { flex-grow: 1; font-size: 0.9em; }
+.collect-thread {
+    padding: 4px 8px; font-size: 0.8em;
+    background-color: #777; color: white; border: none; border-radius: 3px; cursor: pointer;
+}
+.memory-dialog {
+    position: fixed; /* Or absolute relative to a container */
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(30, 30, 30, 0.95);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    z-index: 10;
+    width: 90%; max-width: 400px;
+}
+.memory-dialog.hidden { display: none; }
+.dialog-content h3 { margin-bottom: 10px; }
+.memory-prompt { margin-bottom: 10px; font-style: italic; color: #ccc; }
+.memory-input {
+    width: 100%; height: 100px; margin-bottom: 10px;
+    background-color: #444; border: 1px solid #666; color: #eee; padding: 5px;
+}
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+.tapestry-progress { margin-top: 10px; }
+.progress-bar { height: 8px; background-color: #555; border-radius: 4px; overflow: hidden; }
+.progress { height: 100%; background-color: #9370DB; width: 0%; transition: width 0.5s ease; }
+.progress-text { font-size: 0.9em; margin-top: 5px; text-align: center; }
+
+/* Humming Harmonies */
+.humming-harmonies { text-align: center; }
+.visualization-area {
+    position: relative; /* For positioning target indicator */
+    height: 300px;
+    background-color: #222;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.humming-harmonies canvas { display: block; width: 100%; height: 100%; }
+.effects-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; /* Allow clicks through */
+}
+.harmony-effect {
+    position: absolute;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background-color: hsla(200, 100%, 70%, 0.7); /* Default color */
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.8s ease-out;
+}
+.harmony-effect.active {
+    transform: scale(1);
+    opacity: 1;
+    /* Add fade-out effect */
+    animation: fadeOutEffect 1.5s ease-out forwards;
+}
+@keyframes fadeOutEffect {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+.target-indicator {
+    position: absolute;
+    top: 50%; left: 50%; /* Default */
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    transition: top 0.5s ease, left 0.5s ease;
+}
+.target-circle {
+    width: 20px; height: 20px;
+    border: 2px dashed #fff;
+    border-radius: 50%;
+    margin: 0 auto 5px;
+}
+.target-label { font-size: 0.8em; }
+.humming-instructions { margin-bottom: 10px; }
+
+/* Soundscape Shaping */
+.soundscape-shaping h3, .soundscape-shaping h4 { margin-bottom: 10px; }
+.soundscape-header p { font-size: 0.9em; color: #ccc; margin-bottom: 15px; }
+.sound-categories { margin-bottom: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+.sound-category h4 { border-bottom: 1px solid #444; padding-bottom: 5px; }
+.sound-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+.sound-control.playing { background-color: rgba(102, 170, 255, 0.2); }
+.sound-waveform { width: 100px; height: 30px; }
+.waveform-path { transition: stroke-dashoffset 0.5s ease; }
+.sound-control.playing .waveform-path {
+    animation: waveAnimate 1s linear infinite;
+}
+@keyframes waveAnimate {
+    to { stroke-dashoffset: -100; } /* Adjust based on path length */
+}
+.sound-info { flex-grow: 1; }
+.sound-name { font-size: 0.9em; margin-bottom: 5px; }
+.sound-volume { width: 100%; height: 5px; cursor: pointer; }
+.toggle-sound {
+    padding: 5px 10px; font-size: 0.8em;
+    background-color: #66aaff; color: white; border: none; border-radius: 3px; cursor: pointer;
+}
+.sound-control.playing .toggle-sound { background-color: #ff6666; }
+.master-controls { display: flex; align-items: center; gap: 15px; padding-top: 15px; border-top: 1px solid #444; }
+.volume-control { display: flex; align-items: center; gap: 5px; }
+.volume-control label { font-size: 0.9em; }
+#master-volume { width: 100px; height: 5px; }
+.master-controls button { padding: 5px 10px; font-size: 0.9em; cursor: pointer; }
